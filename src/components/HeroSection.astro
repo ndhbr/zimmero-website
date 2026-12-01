@@ -1,6 +1,8 @@
 ---
 import { DEMO_URL } from '../config';
 import { plans } from '../data/pricing';
+
+const desktopMedia = '(min-width: 640px)';
 ---
 
 <section id="zielgruppe" aria-labelledby="willkommen" class="border-b border-secondary-200/80 bg-[#fbfcff] py-12 lg:py-[4.5rem]">
@@ -24,24 +26,161 @@ import { plans } from '../data/pricing';
       </p>
     </div>
 
-    <figure class="product-hero-stage min-w-0 rounded-[1.5rem] border border-primary-100 px-3 py-6 sm:p-8 lg:p-5 xl:p-7">
+    <figure data-hero-preview data-desktop-media={desktopMedia} class="product-hero-stage min-w-0 rounded-[1.5rem] border border-primary-100 px-3 py-6 sm:p-8 lg:p-5 xl:p-7">
       <div class="product-frame">
-        <div class="flex items-center gap-3 border-b border-secondary-200 bg-secondary-50 px-3 py-2.5 text-xs font-medium text-secondary-600">
+        <div class="relative flex items-center gap-3 border-b border-secondary-200 bg-secondary-50 px-3 py-2.5 text-xs font-medium text-secondary-600">
           <img src="/logo.svg" alt="" width="16" height="16" class="!w-4 !h-4" />
           <span>Zimmero · Digitaler Zimmerplan</span>
+          <button type="button" class="preview-toggle absolute inset-y-0 right-1 w-9 rounded focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-700" aria-label="Zimmerplan-Vorschau pausieren">
+            <span aria-hidden="true"></span>
+          </button>
         </div>
-        <a href="/assets/zimmerplan-v2.webp" target="_blank" rel="noopener" class="block" aria-label="Zimmerplan in voller Größe öffnen">
-          <img
-            src="/assets/zimmerplan-1360.webp"
-            srcset="/assets/zimmerplan-680.webp 680w, /assets/zimmerplan-1360.webp 1360w, /assets/zimmerplan-v2.webp 2720w"
-            sizes="(min-width: 1264px) 603px, (min-width: 1024px) 53vw, (min-width: 640px) calc(100vw - 130px), calc(100vw - 66px)"
-            alt="Der digitale Zimmerplan von Zimmero zeigt Reservierungen, Aufenthalte und gesperrte Zimmer."
-            width="1360"
-            height="701"
-            fetchpriority="high"
-          />
+        <a href="/assets/zimmerplan-v2.webp" target="_blank" rel="noopener" class="relative block" aria-label="Zimmerplan in voller Größe öffnen">
+          <picture>
+            <source media={desktopMedia} srcset="/assets/zimmerplan-vorschau-desktop.avif" width="1360" height="700" />
+            <img
+              src="/assets/zimmerplan-vorschau-mobil.avif"
+              alt="Der digitale Zimmerplan von Zimmero zeigt Reservierungen und Aufenthalte, darunter eine neue Buchung von Booking.com und den Check-in eines Gastes."
+              width="576"
+              height="296"
+              fetchpriority="high"
+            />
+          </picture>
+          <video class="preview-video pointer-events-none absolute inset-0 h-full w-full" muted playsinline loop preload="none" aria-hidden="true"></video>
         </a>
       </div>
     </figure>
   </div>
 </section>
+
+<style>
+  .preview-toggle {
+    display: none;
+  }
+
+  .preview-video {
+    visibility: hidden;
+  }
+
+  [data-video-ready] .preview-toggle {
+    display: grid;
+    place-items: center;
+  }
+
+  [data-video-ready] .preview-video {
+    visibility: visible;
+  }
+
+  .preview-toggle span {
+    display: block;
+    width: 9px;
+    height: 10px;
+    border-inline: 2px solid currentColor;
+  }
+
+  .preview-toggle[data-paused] span {
+    width: 0;
+    height: 0;
+    border: 5px solid transparent;
+    border-right: 0;
+    border-left: 8px solid currentColor;
+  }
+</style>
+
+<script>
+  const preview = document.querySelector<HTMLElement>('[data-hero-preview]')!;
+  const poster = preview.querySelector('img[fetchpriority]') as HTMLImageElement;
+  const video = preview.querySelector('video')!;
+  const toggle = preview.querySelector('button')!;
+  const desktop = matchMedia(preview.dataset.desktopMedia!);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedData = matchMedia('(prefers-reduced-data: reduce)');
+  const connection = (navigator as Navigator & {
+    connection?: EventTarget & { saveData?: boolean };
+  }).connection;
+
+  let initialRenderFinished = false;
+  let visible = false;
+  let pausedByUser = false;
+  let failed = false;
+  let hasPlayed = false;
+  let variant: string | undefined;
+
+  // Keeps the poster available and only selects a video once per page visit.
+  function syncPlayback() {
+    const currentVariant = desktop.matches ? 'desktop' : 'mobil';
+    const allowed = !failed && !reducedMotion.matches && !reducedData.matches &&
+      !connection?.saveData && (!variant || variant === currentVariant);
+
+    preview.toggleAttribute('data-video-ready', allowed && hasPlayed);
+    if (!allowed || !initialRenderFinished || !visible || document.hidden || pausedByUser) {
+      video.pause();
+      return;
+    }
+
+    if (!variant) {
+      variant = currentVariant;
+      for (const [extension, type] of [['webm', 'video/webm; codecs="vp9"'], ['mp4', 'video/mp4']]) {
+        const source = document.createElement('source');
+        source.src = `/assets/zimmerplan-vorschau-${variant}.${extension}`;
+        source.type = type;
+        video.append(source);
+      }
+    }
+
+    if (video.paused) {
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') showPoster();
+      });
+    }
+  }
+
+  // Restores the static preview when playback or both formats fail.
+  function showPoster() {
+    failed = true;
+    syncPlayback();
+  }
+
+  video.addEventListener('playing', () => {
+    hasPlayed = true;
+    syncPlayback();
+  });
+  video.addEventListener('error', event => {
+    // When no source works, the media element reports the last source's failure.
+    if (event.target === video || event.target === video.lastElementChild) showPoster();
+  }, true);
+
+  toggle.addEventListener('click', () => {
+    pausedByUser = !pausedByUser;
+    toggle.toggleAttribute('data-paused', pausedByUser);
+    toggle.setAttribute('aria-label', pausedByUser
+      ? 'Zimmerplan-Vorschau fortsetzen'
+      : 'Zimmerplan-Vorschau pausieren');
+    syncPlayback();
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+      syncPlayback();
+    }, { threshold: 0.3 }).observe(poster);
+
+    for (const preference of [desktop, reducedMotion, reducedData, connection]) {
+      preference?.addEventListener('change', syncPlayback);
+    }
+    document.addEventListener('visibilitychange', syncPlayback);
+
+    // Wait for the page and poster to render before scheduling video bytes.
+    function afterPageLoad() {
+      poster.decode().then(() => {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          initialRenderFinished = true;
+          syncPlayback();
+        }));
+      }).catch(showPoster);
+    }
+
+    if (document.readyState === 'complete') afterPageLoad();
+    else window.addEventListener('load', afterPageLoad, { once: true });
+  }
+</script>
