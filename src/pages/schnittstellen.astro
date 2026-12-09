@@ -19,7 +19,7 @@ const groups = [
       { name: 'OBS OnlineBuchungService', status: 'Optionales Modul', description: 'Über myOBS gleichen Sie Zimmer und Bestände ab und übernehmen Reservierungen des OnlineBuchungService.' },
       { name: 'WinTOP', status: 'Aktive Anbindung', description: 'Übermittelt digitale Meldescheine an das für Ihr Haus konfigurierte Verfahren.', href: '/meldeschein-software/', label: 'Digitale Meldescheine' },
       { name: 'AVS', status: 'In Kürze', description: 'Anbindung für die digitale Übermittlung von Meldescheinen.' },
-      { name: 'IDEV', status: 'CSV-Export', description: 'Erstellt die Monatsmeldung für die bayerische Tourismusstatistik als CSV-Datei zum Hochladen in IDEV.', href: '/tourismusstatistik-bayern/', label: 'IDEV-Export im Detail' },
+      { name: 'IDEV', status: 'CSV-Export', description: 'Erstellt für mehrere Bundesländer die Monatsmeldung zur Tourismusstatistik als CSV-Datei zum Hochladen in IDEV.', href: '/tourismusstatistik-bayern/', label: 'IDEV-Export im Detail' },
     ],
   },
   {
@@ -39,6 +39,7 @@ const groups = [
     items: [
       { name: 'HS3', status: 'Einmaliger Datenimport', description: 'Übernimmt beim Wechsel vorhandene Gäste- und Buchungsdaten aus HS3.', href: '/wissen/hs3-alternative/', label: 'Wechsel von HS3' },
       { name: 'Provendis', status: 'Einmaliger Datenimport', description: 'Übernimmt beim Wechsel vorhandene Gäste- und Buchungsdaten aus dem Provendis Pensionsprogramm.' },
+      { name: 'Velox', status: 'Einmaliger Datenimport', description: 'Übernimmt beim Wechsel Buchungen, Gäste- und Firmendaten aus Velox.' },
     ],
   },
 ];
@@ -46,7 +47,7 @@ const groups = [
 
 <Layout
   title="Schnittstellen für Hotelsoftware | Channel Manager, DATEV und IDEV | Zimmero"
-  description="Zimmero verbindet Buchungsportale, TOMAS, OBS und WinTOP. Mit DATEV- und IDEV-Export, Cloud-TSE sowie Datenübernahme aus HS3 und Provendis."
+  description="Zimmero verbindet Buchungsportale, TOMAS, OBS und WinTOP. Mit DATEV- und IDEV-Export, Cloud-TSE sowie Datenübernahme aus HS3, Provendis und Velox."
 >
   <div class="border-b border-secondary-200/80 bg-[#f7f9fe] pb-10 pt-5 md:pb-12">
     <div class="product-container">
