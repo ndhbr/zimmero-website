@@ -20,7 +20,16 @@ const logos = [
   description="Hotelsoftware für Hotels, Pensionen und Gasthöfe mit Zimmerplan, kostenloser Buchungsstrecke, DATEV und optionalem Channel Manager. Ab 99 € netto im Monat."
   structuredData={SOFTWARE_APPLICATION_SCHEMA}
 >
-  <HeroSection />
+  <HeroSection>
+    <p slot="eyebrow" class="product-kicker mb-4">Für inhabergeführte Hotels und Pensionen</p>
+    <Fragment slot="heading">All-in-One-<wbr />Hotelsoftware für Ihren Alltag.</Fragment>
+    <Fragment slot="description">Zimmero verbindet Zimmerplan, Reservierungen, Vertrieb, Rechnungen und Housekeeping in einem System. Für Gasthöfe und kleine Hotelgruppen ebenso wie für einzelne Häuser.</Fragment>
+    <a slot="secondary-action" href="/preise/" class="btn-secondary bg-white">Preise ansehen</a>
+    <p slot="after-price" class="mt-6 flex items-center gap-2.5 text-sm font-semibold text-secondary-800">
+      <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-success-100 text-success-800" aria-hidden="true">✓</span>
+      15+ Hotels nutzen bereits Zimmero
+    </p>
+  </HeroSection>
 
   <section id="funktionen" aria-labelledby="funktionen-heading" class="product-section">
     <div class="product-container">
@@ -32,6 +41,7 @@ const logos = [
         <a class="product-link" href="/preise/#grundfunktionen">Alle Grundfunktionen <span aria-hidden="true">→</span></a>
       </div>
       <FeatureGrid />
+      <a href="/hotelsoftware-pension/" class="product-link mt-5">Zimmero für kleine Hotels und Pensionen <span aria-hidden="true">→</span></a>
     </div>
   </section>
 

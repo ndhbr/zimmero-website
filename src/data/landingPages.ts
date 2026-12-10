@@ -1,5 +1,11 @@
 import { channelPricing } from './pricing';
 
+export const pensionPage = {
+  slug: 'hotelsoftware-pension',
+  eyebrow: 'Hotelsoftware für kleine Hotels und Pensionen',
+  description: 'Cloud-Hotelsoftware für kleine Hotels, Pensionen und Gasthöfe mit Zimmerplan, TSE-Kasse, E-Rechnungen und Direktbuchungen. Kostenlose Live-Demo ohne Anmeldung.',
+};
+
 export interface LandingPage {
   slug: string;
   title: string;
@@ -565,95 +571,6 @@ export const landingPages: LandingPage[] = [
       { q: 'Wo erscheint die neue Buchung?', a: 'Die Buchung landet direkt im Zimmero Backoffice und wird dort zusammen mit den übrigen Reservierungen bearbeitet.' },
     ],
     related: ['channel-manager-booking-com', 'hotelsoftware-pension', 'aparthotel-software'],
-  },
-  {
-    slug: 'hotelsoftware-pension',
-    title: 'Hotelsoftware für Pensionen und kleine Hotels | Zimmero',
-    description: 'Zimmero ist Hotelsoftware für Pensionen und kleine Hotels: Zimmerplan, Buchungen, Channel Manager, Rechnungen, Meldeschein und Direktbuchungen.',
-    eyebrow: 'Hotelsoftware für Pensionen und kleine Hotels',
-    heading: 'Hotelsoftware für kleine Hotels und Pensionen, die im Alltag einfach bleibt.',
-    intro: [
-      'Zimmero ist eine browserbasierte Hotelsoftware für kleine Hotels und Pensionen mit etwa 10 bis 100 Zimmern. Sie verbindet Zimmerplan, Buchungen, Preise, Rechnungen, Channel Manager, Meldeschein und Housekeeping in einem System.',
-      'In einem inhabergeführten Haus übernimmt oft dieselbe Person Telefon, Frühstück, Anreise und Rechnung. Die Software muss deshalb schnell verständlich sein und darf keine zusätzliche Verwaltungsstelle erzeugen. Der Tarif Starter ist für ein Haus mit bis zu 20 Zimmern oder Einheiten vorgesehen.',
-    ],
-    benefits: [
-      { title: 'Alles am Aufenthalt', text: 'Gast, Zimmer, Leistungen, Meldeschein und Rechnung bleiben miteinander verbunden.' },
-      { title: 'Direkt buchbar', text: 'Die eigene Website kann Buchungen ohne Provision an Zimmero annehmen.' },
-      { title: 'Persönlich betreut', text: 'Bei Fragen sprechen Sie direkt mit Andreas Huber als Entwickler.' },
-    ],
-    problemTitle: 'Kleine Betriebe haben weniger Personal, aber nicht weniger Aufgaben.',
-    problem: [
-      'Ein kleines Hotel oder eine Pension mit zwölf oder zwanzig Zimmern braucht keine Software, die nur mit einer eigenen Verwaltungsabteilung verständlich bleibt. Gleichzeitig fallen fast dieselben Arbeiten wie in einem größeren Hotel an. Anfragen werden beantwortet, Zimmer vergeben, Gäste gemeldet, Rechnungen geschrieben und Portale aktuell gehalten.',
-      'Papierkalender und einzelne Tabellen wirken zunächst einfacher. Schwierig wird es, sobald eine Buchung mehrere Zimmer umfasst, ein Gast umzieht, ein Zimmer wegen Wartung gesperrt ist oder Booking.com gleichzeitig neue Verfügbarkeit erwartet.',
-      'Zimmero ist für inhabergeführte Betriebe mit ungefähr zehn bis 100 Zimmern ausgerichtet. Ein kleines Hotel oder eine Pension kann mit den benötigten Abläufen starten, ohne für jeden Arbeitsbereich ein eigenes Programm einzuführen.',
-    ],
-    steps: [
-      { title: 'Anfrage und Preis prüfen', text: 'Bei einem Anruf zeigt der Preischeck passende Zimmer und Preise. Eine unverbindliche Anfrage kann bearbeitet werden, bevor daraus eine feste Buchung entsteht.' },
-      { title: 'Zimmer im Plan belegen', text: 'Aufenthalte erscheinen als Blöcke aus Zimmer und Zeitraum. Konflikte werden serverseitig geprüft, Zimmerwünsche können vorgemerkt und später fixiert werden.' },
-      { title: 'Anreise vorbereiten', text: 'Drei Tage vor Ankunft erhalten Gäste automatisch den Zugang zum Gästeportal. Dort können sie die Daten der Mitreisenden erfassen.' },
-      { title: 'Aufenthalt bearbeiten', text: 'Check-in, Zimmerwechsel, zusätzliche Leistungen und Informationen zur späten Anreise bleiben direkt an Buchung und Aufenthalt.' },
-      { title: 'Rechnung und Abreise abschließen', text: 'Rechnungspositionen, Zahlungen und Empfänger werden in Zimmero geführt. Die Rechnung kann als PDF erstellt und per E-Mail versendet werden.' },
-    ],
-    image: '/assets/zimmerplan-v2.webp',
-    imageAlt: 'Zimmero Hotelsoftware mit Zimmerplan für kleine Hotels und Pensionen',
-    imageCaption: 'Der Zimmerplan zeigt auf einen Blick, welche Zimmer belegt, frei oder gesperrt sind.',
-    sections: [
-      {
-        title: 'Welche Hotelsoftware passt zu kleinen Hotels und Pensionen?',
-        paragraphs: [
-          'Eine passende Hotelsoftware bildet die wiederkehrenden Abläufe des Hauses ohne doppelte Dateneingabe ab: Anfrage, Preis, Buchung, Aufenthalt, Rechnung und Verfügbarkeit auf den Buchungsportalen. Für kleine Teams sind außerdem eine verständliche Oberfläche, erreichbare Betreuung und kalkulierbare Gesamtkosten wichtiger als möglichst viele getrennte Module.',
-          'Zimmero passt zu inhabergeführten Häusern, die diese Abläufe in einem browserbasierten System führen und Meldeschein, Kurtaxe oder Direktbuchungen gleich mit abdecken möchten. Für einen einzelnen privaten Ferienwohnungsvermieter oder eine internationale Hotelkette ist die Software nicht ausgerichtet.',
-        ],
-      },
-      {
-        title: 'Telefonische Anfragen brauchen schnell einen verlässlichen Preis.',
-        paragraphs: [
-          'Während eines Telefongesprächs bleibt wenig Zeit, Saisons, Personenzahl und Mindestaufenthalt aus mehreren Listen zusammenzusuchen. Zimmero führt Ratenpläne, Saisons, Belegungsvarianten und Tagespreise in einer Preislogik zusammen.',
-          'Der Preischeck hilft bei der konkreten Anfrage. Die Rezeption kann passende Optionen nennen, ohne parallel im Zimmerplan, in einer Tabelle und im Portal nachzusehen. Das ist gerade dann hilfreich, wenn der Inhaber selbst ans Telefon geht und nebenbei andere Aufgaben erledigt.',
-        ],
-      },
-      {
-        title: 'Direktbuchungen entlasten das Telefon, ohne es abzuschaffen.',
-        paragraphs: [
-          'Viele Stammgäste rufen weiterhin gern an. Andere möchten abends auf der Website buchen. Die Zimmero Buchungsstrecke ergänzt den persönlichen Kontakt und übernimmt Reservierungen direkt in das Backoffice.',
-          'Für Direktbuchungen berechnet Zimmero weder Provision noch Buchungsgebühr. Booking.com kann über den Channel Manager in beide Richtungen angebunden werden. Für bestätigte Portalbuchungen über den separat gebuchten Channel Manager fallen 1,50 € netto pro Buchung an, maximal 59 € netto pro Monat. Im TOMAS-Modul ist der Channel Manager vollständig enthalten.',
-        ],
-      },
-      {
-        title: 'Regionale Pflichten gehören auch in kleinen Häusern dazu.',
-        paragraphs: [
-          'Ein kleiner Betrieb muss Meldescheine und Kurbeiträge genauso sorgfältig bearbeiten. Zimmero prüft erforderliche Angaben für den Meldeschein, unterstützt die elektronische Übermittlung und verfolgt den Status. Kurtaxe wird nach den je Haus eingerichteten Regeln berechnet.',
-          'Für bayerische Betriebe erzeugt Zimmero außerdem eine CSV für die Tourismusstatistik. Die Datei wird vom Betrieb selbst in IDEV hochgeladen. So bleibt die Meldung kontrollierbar, ohne Ankünfte und Übernachtungen von Hand zu zählen.',
-        ],
-      },
-      {
-        title: 'Der Wechsel muss neben dem laufenden Betrieb möglich sein.',
-        paragraphs: [
-          'Vom Erstgespräch bis zum Start dauert die Einführung normalerweise zwei bis drei Wochen, wenn keine Sonderintegration erforderlich ist. Häuser, Zimmertypen, Zimmer und Preise werden eingerichtet. Eine halbtägige Schulung führt durch die wichtigsten Abläufe.',
-          'Gäste und Buchungen aus HS3 und Pensionsprogramm wurden bereits übernommen. Die Datenübernahme, die einmalige Einrichtung und eine halbtägige Schulung über Microsoft Teams sind in allen Paketen kostenlos.',
-        ],
-      },
-    ],
-    requirements: [
-      'Der Betrieb benötigt für die browserbasierte Anwendung eine verlässliche Internetverbindung.',
-      'Zimmer, Preise und bisherige Buchungen müssen für Einrichtung und Datenübernahme vollständig bereitgestellt werden.',
-      'Örtliche Regeln für Meldeschein oder Kurbeitrag müssen vor dem Start bekannt sein.',
-    ],
-    limitations: [
-      'Zimmero ist keine einfache Ferienwohnungsanzeige für einen einzelnen privaten Vermieter, sondern Betriebssoftware für Beherbergungsbetriebe.',
-      'Eine Restaurantkasse wird nicht vollständig ersetzt. Gastronomieleistungen können jedoch per Tablet aufs Zimmer gebucht werden. Die Anbindung externer Kassensysteme ist als Zusatzmodul verfügbar. Die TSE-Absicherung von Bar- und Kartenzahlungen ist in jedem Paket inklusive.',
-      'Schlüsselausgabe und Vorabzahlung sind im derzeitigen Online Check-in noch nicht enthalten.',
-    ],
-    faqs: [
-      { q: 'Welche Hotelsoftware eignet sich für kleine Hotels?', a: 'Zimmero eignet sich für inhabergeführte kleine Hotels mit etwa 10 bis 100 Zimmern, die Zimmerplan, Buchungen, Preise, Rechnungen, Channel Manager, Housekeeping und regionale Pflichten in einem browserbasierten System bearbeiten möchten.' },
-      { q: 'Ist Zimmero für Pensionen geeignet?', a: 'Ja. Zimmero ist auf die Abläufe von Pensionen und kleinen Hotels ausgerichtet. Gast, Zimmer, Leistungen, Meldeschein und Rechnung bleiben verbunden. Direktbuchungen und Portalreservierungen laufen in denselben Zimmerplan.' },
-      { q: 'Welcher Tarif passt zu einer kleinen Pension oder einem kleinen Hotel?', a: 'Starter kostet 99 Euro netto pro Monat inklusive E-Rechnungen mit ZUGFeRD EN 16931. Der Tarif gilt für ein Haus mit bis zu 20 Zimmern oder Einheiten. Mitarbeiterkonten sind unbegrenzt.' },
-      { q: 'Kann Zimmero Booking.com anbinden?', a: 'Ja. Verfügbarkeiten, Preise und Einschränkungen werden übertragen, Reservierungen kommen automatisch herein. Beim separat gebuchten Channel Manager kostet eine bestätigte Portalbuchung 1,50 € netto, maximal 59 € netto pro Monat. Im TOMAS-Modul ist der Channel Manager vollständig enthalten.' },
-      { q: 'Gibt es eine Buchungsstrecke für die eigene Website?', a: 'Ja. Sie lässt sich in WordPress, Jimdo und Squarespace einbinden. Direktbuchungen kosten keine Provision und keine Buchungsgebühr an Zimmero.' },
-      { q: 'Hilft Zimmero bei Meldeschein und Kurtaxe?', a: 'Ja. Meldescheine können elektronisch übermittelt und im Status verfolgt werden. Kurtaxe wird nach den je Haus eingerichteten Gästeklassen, Altersstufen und Gültigkeitszeiträumen berechnet.' },
-      { q: 'Kann eine bestehende Pension Daten übernehmen?', a: 'Ja. Die Übernahme von Gästen und Buchungen aus HS3 und Pensionsprogramm ist erprobt und in allen Paketen kostenlos.' },
-    ],
-    related: ['online-buchungssystem-hotelwebsite', 'meldeschein-software', 'hotelsoftware-bayern'],
   },
   {
     slug: 'aparthotel-software',

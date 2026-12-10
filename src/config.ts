@@ -35,7 +35,7 @@ export const SOFTWARE_APPLICATION_SCHEMA = {
   operatingSystem: 'Webbrowser',
   url: 'https://zimmero.app',
   publisher: { '@id': 'https://zimmero.app/#organization' },
-  description: 'Hotelsoftware für kleine Hotels und Pensionen: Zimmerplan, Buchungen, Channel Manager, Rechnungen, Housekeeping, digitaler Meldeschein und Kurtaxe in einem System.',
+  description: 'Cloudbasierte Hotelsoftware für kleine Hotels, Pensionen und Gasthöfe mit Zimmerplan, Reservierungen, Rechnungsstellung, Cloud-TSE, Direktbuchungen und optionalem Channel Manager.',
   audience: [
     { '@type': 'Audience', audienceType: 'Pensionen' },
     { '@type': 'Audience', audienceType: 'Inhabergeführte Hotels, Gasthöfe und kleine Hotelgruppen' },

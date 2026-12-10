@@ -3,7 +3,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import Layout from '../layouts/Layout.astro';
 import { CONTACT_EMAIL, DEMO_URL } from '../config';
-import { landingPages, type LandingPage } from '../data/landingPages';
+import { landingPages, pensionPage, type LandingPage } from '../data/landingPages';
 import { bookingChannels } from '../data/bookingChannels';
 
 export function getStaticPaths() {
@@ -19,9 +19,10 @@ interface Props {
 
 const { page } = Astro.props;
 const isChannelPage = page.slug === 'channel-manager-booking-com';
+const relatedPageTargets = [...landingPages, pensionPage];
 const relatedPages = page.related
-  .map(slug => landingPages.find(candidate => candidate.slug === slug))
-  .filter((candidate): candidate is LandingPage => Boolean(candidate));
+  .map(slug => relatedPageTargets.find(candidate => candidate.slug === slug))
+  .filter(candidate => candidate !== undefined);
 
 const faqSchema = {
   '@context': 'https://schema.org',

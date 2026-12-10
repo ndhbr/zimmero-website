@@ -2,28 +2,32 @@
 import { DEMO_URL } from '../config';
 import { plans } from '../data/pricing';
 
+interface Props {
+  demoLabel?: string;
+}
+
+const { demoLabel = 'Demo öffnen' } = Astro.props;
+const hasBreadcrumbs = Astro.slots.has('breadcrumbs');
 const desktopMedia = '(min-width: 640px)';
 ---
 
-<section id="zielgruppe" aria-labelledby="willkommen" class="border-b border-secondary-200/80 bg-[#fbfcff] py-12 lg:py-[4.5rem]">
+<section id="zielgruppe" aria-labelledby="willkommen" class:list={['border-b border-secondary-200/80 bg-[#fbfcff] pb-12 lg:pb-[4.5rem]', hasBreadcrumbs ? 'pt-5' : 'pt-12 lg:pt-[4.5rem]']}>
+  {hasBreadcrumbs && <div class="product-container"><slot name="breadcrumbs" /></div>}
   <div class="product-container grid items-center gap-10 lg:grid-cols-[.84fr_1.16fr] lg:gap-9">
     <div>
-      <p class="product-kicker mb-4">Für inhabergeführte Hotels und Pensionen</p>
-      <h1 id="willkommen" class="product-title">All-in-One-<wbr />Hotelsoftware für Ihren Alltag.</h1>
+      <slot name="eyebrow" />
+      <h1 id="willkommen" class="product-title"><slot name="heading" /></h1>
       <p class="mt-5 max-w-[31rem] text-base leading-relaxed text-secondary-600 sm:text-lg">
-        Zimmero verbindet Zimmerplan, Reservierungen, Vertrieb, Rechnungen und Housekeeping in einem System. Für Gasthöfe und kleine Hotelgruppen ebenso wie für einzelne Häuser.
+        <slot name="description" />
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href={DEMO_URL} target="_blank" rel="noopener" class="btn-primary">
-          Demo öffnen <span aria-hidden="true">↗</span>
+          {demoLabel} <span aria-hidden="true">↗</span>
         </a>
-        <a href="/preise/" class="btn-secondary bg-white">Preise ansehen</a>
+        <slot name="secondary-action" />
       </div>
       <p class="mt-3 text-sm text-secondary-600">Ab <strong class="font-semibold text-secondary-900">{plans[0].price} € netto</strong> pro Monat</p>
-      <p class="mt-6 flex items-center gap-2.5 text-sm font-semibold text-secondary-800">
-        <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-success-100 text-success-800" aria-hidden="true">✓</span>
-        15+ Hotels nutzen bereits Zimmero
-      </p>
+      <slot name="after-price" />
     </div>
 
     <figure data-hero-preview data-desktop-media={desktopMedia} class="product-hero-stage min-w-0 rounded-[1.5rem] border border-primary-100 px-3 py-6 sm:p-8 lg:p-5 xl:p-7">

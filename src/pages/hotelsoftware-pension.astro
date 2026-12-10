@@ -1,0 +1,235 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import HeroSection from '../components/HeroSection.astro';
+import Layout from '../layouts/Layout.astro';
+import { DEMO_URL, SOFTWARE_APPLICATION_SCHEMA } from '../config';
+import { pensionPage } from '../data/landingPages';
+import { channelPricing, plans } from '../data/pricing';
+
+const starter = plans[0];
+const breadcrumbs = [
+  { name: 'Startseite', href: '/' },
+  { name: 'Kleine Hotels und Pensionen', href: `/${pensionPage.slug}/` },
+];
+
+const faqs = [
+  {
+    q: 'Welche Hotelsoftware eignet sich für kleine Hotels?',
+    a: 'Ein gutes Hotelprogramm für kleine Hotels verbindet Zimmerplan, Reservierungen und Rechnungen. Probieren Sie in der Demo einen Zimmerwechsel und eine geteilte Rechnung aus. In Zimmero, einem browserbasierten Property Management System (PMS) für kleine Hotels, bearbeiten Sie beides direkt am Aufenthalt.',
+  },
+  {
+    q: 'Was kostet eine Hotelsoftware für kleine Hotels?',
+    a: `Zimmero Starter kostet ${starter.price} € netto pro Monat für ein Haus mit bis zu 20 Zimmern oder Einheiten. Der Tarif ist monatlich kündbar. Vergleichen Sie bei günstiger Hotelsoftware den Gesamtpreis für Ihr Haus. Benötigte Zusatzmodule sowie Gebühren von Buchungsportalen und Zahlungsanbietern können hinzukommen.`,
+  },
+  {
+    q: 'Welche Hotelsoftware eignet sich für Pensionen und Gasthöfe?',
+    a: 'Eine Hotelsoftware für Pensionen sollte Telefonbuchungen, Anreisen und Rechnungen zusammenführen. In Gasthöfen mit Restaurant lohnt es sich zusätzlich zu prüfen, wie Speisen und Getränke aufs Zimmer gebucht werden. Zimmero bietet dafür ein Gastronomie-Tablet als Erweiterung. Wenn Ihr Ort digitale Meldescheine oder Kurbeiträge verlangt, klären Sie auch, ob das lokale Verfahren unterstützt wird.',
+  },
+  {
+    q: 'Lohnt sich eine Hotelsoftware auch bei weniger als zehn Zimmern?',
+    a: 'Das hängt davon ab, wie viele Buchungen und Änderungen Sie bearbeiten. Auch bei wenigen Zimmern kann sich ein zentraler Kalender lohnen, wenn Reservierungen per Telefon, Website und Portal eingehen. Bei wenigen Buchungen über einen einzigen Weg reicht unter Umständen ein einfacher Kalender. Vergleichen Sie die Monatskosten mit Ihrem tatsächlichen Verwaltungsaufwand.',
+  },
+  {
+    q: 'Welche Funktionen benötigt ein kleines Hotel?',
+    a: 'Zum Grundbedarf gehören ein Zimmerplan, Reservierungen, Gästedaten, Preise und Rechnungen. Eine Buchungsstrecke ist sinnvoll, wenn Gäste direkt auf der Hotelwebsite buchen sollen. Je nach Haus kommen Housekeeping, Kurbeiträge, Meldescheine oder ein Abgleich mit Buchungsportalen dazu.',
+  },
+  {
+    q: 'Gibt es eine Hotelsoftware mit integrierter TSE-Kasse und E-Rechnungen?',
+    a: 'Ja. In allen Zimmero-Tarifen sind ZUGFeRD-E-Rechnungen nach EN 16931 und die Cloud-TSE für erfasste Bar- und Kartenzahlungen enthalten. Für die Buchhaltung steht der DATEV-Export für Erlöse und Anzahlungen bereit. Das digitale Kassenbuch für weitere Bargeldbewegungen und Belege ist eine Erweiterung.',
+  },
+  {
+    q: 'Benötigt ein kleines Hotel einen Channel Manager?',
+    a: `Bieten Sie dieselben freien Zimmer auf mehreren Portalen oder zusätzlich auf Ihrer Website an, erspart eine Hotelsoftware mit Channel Manager den manuellen Abgleich. Bei ausschließlich direkten Buchungen ist er entbehrlich. Der separat gebuchte Zimmero Channel Manager kostet ${channelPricing}`,
+  },
+  {
+    q: 'Wie funktioniert der Wechsel von einer bestehenden Hotelsoftware zu Zimmero?',
+    a: 'Zuerst klären wir, welche Daten aus Ihrem bisherigen System vorliegen und wann Sie umstellen möchten. Anschließend richten wir Zimmer und Preise ein, übernehmen die vereinbarten Daten und schulen Ihr Team online. Importe für HS3, das Provendis Pensionsprogramm und Velox sind verfügbar. Welche Daten übernommen werden können, hängt vom Quellsystem ab.',
+  },
+  {
+    q: 'Kann ich Zimmero kostenlos ausprobieren?',
+    a: 'Ja. Die kostenlose Live-Demo öffnet sich ohne Anmeldung und enthält Beispieldaten. Sie können beispielsweise eine Reservierung anlegen, den Preischeck nutzen und die Rechnungsansicht ausprobieren.',
+  },
+];
+---
+
+<Layout
+  title="Hotelsoftware für kleine Hotels &amp; Pensionen | Zimmero"
+  description={pensionPage.description}
+  ogImage="/assets/og/hotelsoftware-pension.png"
+  structuredData={SOFTWARE_APPLICATION_SCHEMA}
+>
+  <HeroSection demoLabel="Kostenlose Live-Demo">
+    <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
+    <Fragment slot="heading">{pensionPage.eyebrow}</Fragment>
+    <Fragment slot="description">Zimmero ist eine Cloud-Hotelsoftware für inhabergeführte Hotels, Pensionen und Gasthöfe. Zimmerplan, Reservierungen, Rechnungen, TSE-Kasse und Direktbuchungen gehören zum Grundumfang. Der Zimmero Channel Manager ist optional.</Fragment>
+  </HeroSection>
+
+  <section class="product-section" aria-labelledby="kleine-betriebe-heading">
+    <div class="product-container grid items-start gap-5 md:grid-cols-[.8fr_1.2fr] md:gap-12 lg:gap-20">
+      <h2 id="kleine-betriebe-heading" class="product-heading max-w-sm">Für kleine Teams mit vielen Aufgaben</h2>
+      <div class="max-w-2xl space-y-3 text-secondary-600">
+        <p>In einer Pension oder einem kleinen Gasthof kümmert sich oft dieselbe Person um Frühstück, Anfragen und Abreisen. Anders als in großen Hotelketten gibt es selten ein eigenes Team für Reservierungen oder IT. Eine einfache Hotelsoftware hält deshalb die täglichen Arbeitsschritte an einem Ort. Bei einem Anruf sehen Sie in Zimmero freie Zimmer und passende Preise und können die Buchung direkt eintragen.</p>
+        <p>Zimmero läuft im Browser und benötigt keinen Server in Ihrem Haus. Der monatliche Preis für die Grundfunktionen ist kalkulierbar. Portalanbindung und weitere Erweiterungen wählen Sie nach Bedarf.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="funktionen" class="product-section border-y border-secondary-200/80 bg-secondary-50" aria-labelledby="funktionen-heading">
+    <div class="product-container">
+      <h2 id="funktionen-heading" class="product-heading">Alle wichtigen Funktionen in einem System</h2>
+      <div class="mt-8 grid gap-10 md:mt-10 md:gap-14">
+        <article class="grid items-center gap-6 md:grid-cols-[.85fr_1.15fr] lg:gap-16">
+          <div class="max-w-md">
+            <h3 class="text-2xl tracking-tight">Bei der Abreise direkt abrechnen</h3>
+            <p class="mt-3 text-secondary-600">Die Firma übernimmt die Übernachtung, der Gast zahlt das Frühstück selbst? Teilen Sie die Posten direkt am Aufenthalt auf. Für Firmenkunden können Sie E-Rechnungen im Format ZUGFeRD erstellen. Cloud-TSE und DATEV-Export für Erlöse und Anzahlungen sind in jedem Tarif enthalten.</p>
+            <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+              <a href="/wissen/e-rechnung-hotel/" class="product-link">E-Rechnung im Hotel <span aria-hidden="true">→</span></a>
+              <a href="/datev-export-hotel/" class="product-link">DATEV-Export <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="product-frame">
+            <img src="/assets/rechnungen-1200.webp" alt="Zimmero-Rechnungsansicht mit Aufenthaltsdaten, Rechnungsvorschau und Optionen für Download und Versand" width="1200" height="655" loading="lazy" decoding="async" />
+          </figure>
+        </article>
+
+        <article class="grid gap-6 border-t border-secondary-200 pt-8 md:grid-cols-[1.05fr_.95fr] md:pt-12 lg:gap-x-16">
+          <div class="max-w-lg md:col-start-2 md:self-end">
+            <h3 class="text-2xl tracking-tight">Buchungen über die eigene Website</h3>
+            <p class="mt-3 text-secondary-600">Gäste können auch nach Rezeptionsschluss ein freies Zimmer auf Ihrer Website buchen. Die Reservierung erscheint im selben Zimmerplan wie Ihre Telefonbuchungen. Die Buchungsstrecke ist in jedem Tarif enthalten. Zimmero berechnet dafür weder Provision noch Buchungsgebühren.</p>
+            <a href="/online-buchungssystem-hotelwebsite/" class="product-link mt-3">Direktbuchungen im Detail <span aria-hidden="true">→</span></a>
+          </div>
+          <figure class="product-frame md:col-start-1 md:row-span-2 md:row-start-1 md:self-center">
+            <img src="/assets/online-direktbuchung-960.webp" srcset="/assets/online-direktbuchung-960.webp 960w, /assets/online-direktbuchung-neu.webp 1327w" sizes="(min-width: 1264px) 590px, (min-width: 768px) 48vw, 94vw" alt="Zimmero-Buchungsstrecke auf einer Hotelwebsite mit Reisedaten, verfügbaren Zimmern und Preisen" width="960" height="672" loading="lazy" decoding="async" />
+          </figure>
+          <div class="max-w-lg md:col-start-2">
+            <h3 class="text-xl tracking-tight">Optionaler Channel Manager für Buchungsportale</h3>
+            <p class="mt-2 text-secondary-600">Wenn Sie Zimmer auch über Booking.com oder andere Portale verkaufen, gleicht der Zimmero Channel Manager Preise und Verfügbarkeiten ab und übernimmt Portalbuchungen automatisch.</p>
+            <a href="/channel-manager-booking-com/" class="product-link mt-3">Channel Manager ansehen <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="funktionsuebersicht" class="product-section" aria-labelledby="funktionsuebersicht-heading">
+    <div class="product-container grid items-start gap-5 md:grid-cols-[.65fr_1.35fr] md:gap-10 lg:gap-16">
+      <div class="min-w-0">
+        <h2 id="funktionsuebersicht-heading" class="product-heading">Funktionsübersicht</h2>
+        <a href="/preise/#grundfunktionen" class="product-link mt-3">Alle Grundfunktionen <span aria-hidden="true">→</span></a>
+      </div>
+      <table class="w-full table-fixed text-left text-sm text-secondary-700 [overflow-wrap:anywhere]" aria-labelledby="funktionsuebersicht-heading">
+        <thead class="bg-secondary-100 text-secondary-900">
+          <tr>
+            <th scope="col" class="w-[36%] rounded-tl-lg px-3 py-3 sm:px-4">Merkmal</th>
+            <th scope="col" class="rounded-tr-lg px-3 py-3 sm:px-4">Zimmero</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-secondary-200 border-b border-secondary-200 align-top [&_td]:px-3 [&_td]:py-3 [&_th]:px-3 [&_th]:py-3 [&_th]:font-medium [&_th]:text-secondary-900 sm:[&_td]:px-4 sm:[&_th]:px-4">
+          <tr>
+            <th scope="row">Für wen</th>
+            <td>Inhabergeführte Hotels, Pensionen und Gasthöfe</td>
+          </tr>
+          <tr>
+            <th scope="row">Betriebs&shy;modell</th>
+            <td>Cloud-Software im Browser, ohne lokale Serverinstallation</td>
+          </tr>
+          <tr>
+            <th scope="row">Preis und Vertrag</th>
+            <td>Ab {starter.price} € netto pro Monat, monatlich kündbar</td>
+          </tr>
+          <tr>
+            <th scope="row">Einrichtung</th>
+            <td>Einrichtung, Datenübernahme und halbtägige Online-Schulung kostenlos</td>
+          </tr>
+          <tr>
+            <th scope="row">Direkt&shy;buchungen</th>
+            <td>In jedem Tarif, ohne Provision oder Buchungsgebühr an Zimmero</td>
+          </tr>
+          <tr>
+            <th scope="row">Channel Manager</th>
+            <td>Optionales Zimmero-Modul für Booking.com und weitere Portale</td>
+          </tr>
+          <tr>
+            <th scope="row">E-Rechnungen und DATEV</th>
+            <td>ZUGFeRD (EN 16931) und DATEV-Export für Erlöse und Anzahlungen in jedem Tarif</td>
+          </tr>
+          <tr>
+            <th scope="row">TSE-Kasse</th>
+            <td>Cloud-TSE und DSFinV-K-Export in jedem Tarif</td>
+          </tr>
+          <tr>
+            <th scope="row">Regionale Schnitt&shy;stellen</th>
+            <td>WinTOP für digitale Meldescheine und CSV-Export für IDEV. Tourismus-Anbindungen an myOBS und TOMAS optional. <a href="/schnittstellen/#tourismus" class="product-link mt-1">Verfügbare Schnittstellen <span aria-hidden="true">→</span></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="product-section border-t border-secondary-200/80" aria-labelledby="hotelbetrieb-heading">
+    <div class="product-container grid !max-w-5xl items-center gap-7 sm:grid-cols-[1fr_auto] md:gap-14">
+      <div>
+        <h2 id="hotelbetrieb-heading" class="product-heading">Von Hoteliers für Hoteliers</h2>
+        <div class="mt-4 max-w-xl space-y-3 text-secondary-600">
+          <p>Zimmero entstand aus dem Alltag im familiengeführten Hotel Fortuna in Bad Gögging. Dort gehören telefonische Anfragen, der Zimmerplan und die Abrechnung zum Arbeitstag desselben Teams. Aus dieser Erfahrung hat Andreas Huber Zimmero entwickelt.</p>
+          <p>Entwicklung und persönlicher Support sitzen in Bad Gögging. Bei der Einrichtung und beim Wechsel haben Sie mit Andreas Huber einen direkten Ansprechpartner.</p>
+        </div>
+        <a href="/kontakt/" class="product-link mt-4">Kontakt zu Andreas Huber <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="w-40 sm:w-48 lg:w-56">
+        <img src="/assets/kunden/andreas-huber-480.webp" alt="Porträt von Andreas Huber" width="480" height="480" class="h-auto w-full rounded-2xl" loading="lazy" decoding="async" />
+        <figcaption class="mt-2 text-sm text-secondary-600">Andreas Huber, Gründer und Entwickler</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="preise-und-wechsel" class="product-section border-y border-secondary-200/80 bg-secondary-50" aria-labelledby="preise-heading">
+    <div class="product-container">
+      <h2 id="preise-heading" class="product-heading">Preise und Softwarewechsel</h2>
+      <div class="mt-6 grid items-start gap-8 md:mt-8 md:grid-cols-2 lg:gap-20">
+        <div>
+          <h3 class="text-xl tracking-tight">Monatliche Tarife</h3>
+          <p class="mt-2 max-w-lg text-secondary-600">Starter gilt für ein Haus mit bis zu 20 Zimmern oder Einheiten. Alle Tarife enthalten dieselben Grundfunktionen und sind monatlich kündbar.</p>
+          <dl class="mt-4 divide-y divide-secondary-200 border-y border-secondary-200">
+            {plans.map(plan => (
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5">
+                <dt class="font-medium text-secondary-900">{plan.name}</dt>
+                <dd class="text-sm text-secondary-600"><strong class="font-semibold tabular-nums text-secondary-900">{plan.price} €</strong> netto pro Monat</dd>
+              </div>
+            ))}
+          </dl>
+          <a href="/preise/" class="btn-primary mt-5">Tarife vergleichen <span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <h3 class="text-xl tracking-tight">So läuft der Wechsel ab</h3>
+          <p class="mt-2 max-w-xl text-secondary-600">Wir klären, welche Daten aus Ihrem bisherigen Programm übernommen werden können, und stimmen den Starttermin mit Ihnen ab. Danach richten wir Zimmer, Zimmertypen und Preise ein, importieren die vereinbarten Daten und gehen mit Ihrem Team die wichtigsten Abläufe durch. Die Einrichtung, Datenübernahme und halbtägige Schulung per Microsoft Teams sind kostenlos.</p>
+          <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            <a href="/schnittstellen/#datenmigration" class="product-link">Verfügbare Datenimporte <span aria-hidden="true">→</span></a>
+            <a href="/wissen/hs3-alternative/" class="product-link">Wechsel von HS3 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="product-section" aria-labelledby="faq-heading">
+    <div class="product-container grid items-start gap-6 md:grid-cols-[.65fr_1.35fr] md:gap-10 lg:gap-16">
+      <h2 id="faq-heading" class="product-heading">Häufig gestellte Fragen</h2>
+      <FaqAccordion faqs={faqs} divided />
+    </div>
+  </section>
+
+  <section class="product-container pb-12 md:pb-[4.5rem]" aria-labelledby="demo-heading">
+    <div class="product-cta flex flex-wrap items-center justify-between gap-6 rounded-[1.5rem] px-6 py-8 sm:px-9 sm:py-10 lg:px-12">
+      <div>
+        <h2 id="demo-heading" class="product-heading">Passt Zimmero zu Ihrem Haus?</h2>
+        <p class="mt-2 max-w-xl text-primary-100">Probieren Sie Zimmero mit Beispieldaten aus oder besprechen Sie mit uns, was Ihr Betrieb braucht.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={DEMO_URL} target="_blank" rel="noopener" class="btn-primary">Kostenlose Live-Demo <span aria-hidden="true">↗</span></a>
+        <a href="/kontakt/" class="btn-secondary">Persönliche Beratung</a>
+      </div>
+    </div>
+  </section>
+</Layout>
