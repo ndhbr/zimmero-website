@@ -1,0 +1,441 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import Layout from '../layouts/Layout.astro';
+
+const repo = 'https://github.com/BavarianBits/zimmero-home-assistant';
+const breadcrumbs = [
+  { name: 'Startseite', href: '/' },
+  { name: 'Schnittstellen', href: '/schnittstellen/' },
+  { name: 'Heizungssteuerung', href: '/heizungssteuerung-hotel/' },
+];
+
+const steps = [
+  { title: 'Zimmer frei', text: 'Die Heizung bleibt auf Absenktemperatur.' },
+  { title: 'Anreise bestätigt', text: 'Das Zimmer heizt mit Vorlauf vor. Standard: 2 Stunden.' },
+  { title: 'Check-in', text: 'Komforttemperatur. Der Gast kann jederzeit nachregeln.' },
+  { title: 'Check-out', text: 'Die Heizung senkt automatisch wieder ab.' },
+];
+
+const sensors = [
+  'Belegt, reserviert, gesperrt',
+  'Anreise und Abreise heute',
+  'Nächste Anreise und Abreise',
+  'Reinigungsstatus',
+  'Belegung des Hauses in Prozent',
+];
+
+const faqs = [
+  {
+    q: 'Was ist die Zimmero Connect API?',
+    a: 'Eine REST API, die den Zimmerstatus eines Hauses als JSON liefert: Belegung, Sperren, nächste Anreise und Abreise sowie Reinigungsstatus. Sie ist nur lesend und per OpenAPI dokumentiert.',
+  },
+  {
+    q: 'Wie spart die Heizungssteuerung Heizkosten?',
+    a: 'Freie Zimmer werden nicht mehr auf Komforttemperatur gehalten, sondern erst vor der Anreise aufgeheizt. Laut Umweltbundesamt sparen programmierbare Thermostate etwa 10 Prozent Energie. Wie viel es bei Ihnen ist, hängt von Gebäude und Auslastung ab.',
+  },
+  {
+    q: 'Welche Thermostate funktionieren?',
+    a: 'Alle Thermostate, die in Home Assistant als Klimaentität mit einem Sollwert im Heizmodus laufen. Für den SONOFF TRVZB mit Zigbee2MQTT gibt es eine eigene Vorlage für externe Raumfühler.',
+  },
+  {
+    q: 'Muss Home Assistant aus dem Internet erreichbar sein?',
+    a: 'Nein. Home Assistant fragt Zimmero jede Minute per HTTPS ab. Eine Portfreigabe ist nicht nötig.',
+  },
+  {
+    q: 'Werden Gästedaten übertragen?',
+    a: 'Nein. Die API enthält keine Namen, Kontaktdaten, Buchungsnummern oder Zahlungen.',
+  },
+  {
+    q: 'Geht das auch ohne Home Assistant?',
+    a: 'Ja. Jedes System, das HTTPS-Anfragen senden kann, kann die Connect API abfragen. Die fertigen Heizungsvorlagen gibt es aber nur für Home Assistant.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(faq => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<Layout
+  title="Heizungssteuerung im Hotel mit Home Assistant | Zimmero Connect API"
+  description="Hotelzimmer nach Belegung heizen: Zimmero meldet Anreisen per REST API an Home Assistant. Zimmer heizen vor dem Check-in vor und senken danach ab. Spart Heizkosten."
+  structuredData={faqSchema}
+>
+  <div class="border-b border-secondary-200/80 bg-[#f7f9fe] pb-10 pt-5 md:pb-14">
+    <div class="product-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr]">
+        <div>
+          <p class="product-kicker mb-3">Zimmero Connect API für Home Assistant</p>
+          <h1 class="product-title !text-[clamp(2.3rem,4.6vw,3.7rem)]">Heizungssteuerung im Hotel nach Belegung</h1>
+          <p class="mt-4 max-w-xl text-secondary-600 sm:text-lg">Zimmero sagt Ihrer Heizung, wann ein Gast kommt. Das Zimmer ist beim Check-in warm und bleibt abgesenkt, solange es leer steht.</p>
+          <ul class="product-list mt-5 !text-base">
+            <li>Vorheizen vor der Anreise</li>
+            <li>Weniger Heizkosten für leere Zimmer</li>
+            <li>Eigene Home-Assistant-Integration, kostenlos auf GitHub</li>
+          </ul>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="/kontakt/" class="btn-primary" data-module="Heizungssteuerung mit Home Assistant">Beratung anfragen</a>
+            <a href={repo} class="btn-secondary" target="_blank" rel="noopener">Integration auf GitHub</a>
+          </div>
+        </div>
+
+        <figure class="product-card !p-6 sm:!p-8">
+          <div class="thermo" role="img" aria-label="Animation: Das Thermostat hält das freie Zimmer bei 17 Grad, heizt vor der Anreise auf 21 Grad vor und senkt nach dem Check-out wieder ab.">
+            <div class="thermo-dial" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <circle class="thermo-track" cx="100" cy="100" r="80" pathLength="100" />
+                <circle class="thermo-fill" cx="100" cy="100" r="80" pathLength="100" />
+              </svg>
+              <div class="thermo-face">
+                <svg class="thermo-heat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 20c-2-3 2-5 0-8s2-5 0-8M12 20c-2-3 2-5 0-8s2-5 0-8M16 20c-2-3 2-5 0-8s2-5 0-8" /></svg>
+                <span class="thermo-temp"></span>
+                <span class="thermo-states">
+                  <span>Zimmer frei</span>
+                  <span>Vorheizen</span>
+                  <span>Gast eingecheckt</span>
+                  <span>Absenken</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="thermo-timeline" aria-hidden="true">
+              <div class="thermo-row">
+                <span class="thermo-label">Belegung</span>
+                <div class="thermo-bar"><span class="thermo-stay"></span></div>
+              </div>
+              <div class="thermo-row">
+                <span class="thermo-label">Heizung</span>
+                <div class="thermo-bar"><span class="thermo-comfort"></span></div>
+              </div>
+              <div class="thermo-row">
+                <span class="thermo-label"></span>
+                <div class="thermo-marks">
+                  <span style="left:10%">Vorlauf</span>
+                  <span style="left:35%">Check-in</span>
+                  <span style="left:75%">Check-out</span>
+                </div>
+              </div>
+              <span class="thermo-playhead"></span>
+            </div>
+          </div>
+          <figcaption class="mt-5 text-sm text-secondary-600">Temperaturen und Vorlauf stellen Sie selbst ein.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <section class="product-section" aria-labelledby="ablauf-heading">
+    <div class="product-container">
+      <h2 id="ablauf-heading" class="product-heading mb-8">So heizt Zimmero mit</h2>
+      <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, index) => (
+          <li class="product-card">
+            <span class="product-icon mb-4 text-sm font-semibold">{index + 1}</span>
+            <h3 class="text-lg">{step.title}</h3>
+            <p class="mt-2 text-sm text-secondary-600">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="border-y border-secondary-200/80 bg-[#f7f9fe] product-section" aria-labelledby="api-heading">
+    <div class="product-container grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <p class="product-kicker mb-3">Zimmero Connect API</p>
+        <h2 id="api-heading" class="product-heading">Zimmerstatus per REST API</h2>
+        <p class="mt-4 text-secondary-600">Ein Aufruf liefert alle Zimmer eines Hauses als JSON. Nutzbar für Heizung, Licht, Lüftung oder Anzeigen.</p>
+        <ul class="product-list mt-5">
+          <li>Nur lesend, ohne Gästedaten</li>
+          <li>Zugang je Haus, jederzeit widerrufbar</li>
+          <li>Keine Portfreigabe nötig</li>
+          <li>Dokumentiert als OpenAPI</li>
+        </ul>
+        <a href={`${repo}/blob/main/docs/openapi.yaml`} class="product-link mt-5" target="_blank" rel="noopener">OpenAPI-Spezifikation <span aria-hidden="true">→</span></a>
+      </div>
+      <pre class="overflow-x-auto rounded-xl bg-[#0c1430] px-5 py-4 font-mono text-[13px] leading-relaxed text-primary-100"><code>{`GET /api/v1/automation/state
+
+{
+  "name": "101",
+  "status": "reserved",
+  "occupied": false,
+  "arrival_today": true,
+  "next_arrival_at": "2027-03-05T15:00:00+01:00",
+  "cleaning_status": "done"
+}`}</code></pre>
+      <figure class="lg:col-span-2">
+        <div class="product-frame">
+          <img src="/assets/connect-api/connect-api-einstellungen.webp" width="1394" height="361" alt="Zimmero Connect API in den Organisationseinstellungen mit aktiver Home-Assistant-Verbindung" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="mt-3 text-sm text-secondary-600">Zugänge verwalten Sie in Zimmero unter Organisationseinstellungen.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="product-section" aria-labelledby="ha-heading">
+    <div class="product-container grid items-center gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
+      <div>
+        <p class="product-kicker mb-3">Home-Assistant-Integration</p>
+        <h2 id="ha-heading" class="product-heading">Jedes Zimmer als Gerät in Home Assistant</h2>
+        <p class="mt-4 text-secondary-600">Installation über HACS. Fertige Blueprints steuern alle Zimmer mit einer einzigen Automatisierung. Open Source unter MIT-Lizenz.</p>
+        <ul class="product-list mt-5">
+          {sensors.map(sensor => <li>{sensor}</li>)}
+        </ul>
+        <a href={repo} class="product-link mt-5" target="_blank" rel="noopener">Installationsanleitung <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="product-frame">
+        <img src="/assets/connect-api/home-assistant-integration.webp" width="888" height="303" alt="Zimmero-Integration in Home Assistant mit 17 Geräten und 150 Entitäten" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-secondary-200/80 bg-secondary-50 py-9" aria-labelledby="voraussetzungen-heading">
+    <div class="product-container">
+      <h2 id="voraussetzungen-heading" class="text-xl">Voraussetzungen</h2>
+      <ul class="product-list mt-4 grid gap-x-10 gap-y-2 !space-y-0 sm:grid-cols-2">
+        <li>Home Assistant ab 2026.3</li>
+        <li>Thermostate mit Sollwert im Heizmodus</li>
+        <li>Optional: SONOFF TRVZB mit Zigbee2MQTT</li>
+        <li>Zimmero in einem beliebigen Tarif</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="product-section" aria-labelledby="faq-heading">
+    <div class="product-container grid gap-6 md:grid-cols-[.8fr_1.2fr] md:gap-12 lg:gap-20">
+      <div>
+        <h2 id="faq-heading" class="product-heading max-w-sm">Häufige Fragen</h2>
+        <p class="mt-4 text-sm text-secondary-600">Quelle: <a class="product-link" href="https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/heizen-raumtemperatur" target="_blank" rel="noopener">Umweltbundesamt, Heizen und Raumtemperatur</a></p>
+      </div>
+      <FaqAccordion faqs={faqs} divided />
+    </div>
+  </section>
+
+  <div class="product-container pb-12 md:pb-[4.5rem]">
+    <div class="product-cta flex flex-wrap items-center justify-between gap-5 rounded-2xl p-6 sm:p-8">
+      <div>
+        <h2 class="text-xl">Heizung und Hotelsoftware verbinden</h2>
+        <p class="mt-2 text-sm text-primary-100">Wir zeigen Ihnen die Einrichtung für Ihr Haus.</p>
+      </div>
+      <a href="/kontakt/" class="btn-primary" data-module="Heizungssteuerung mit Home Assistant">Beratung anfragen</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  @property --temp {
+    syntax: '<integer>';
+    inherits: true;
+    initial-value: 17;
+  }
+
+  .thermo {
+    --cycle: 16s;
+    --cold: #4a6fe3;
+    --warm: #ee9214;
+    position: relative;
+  }
+
+  .thermo-dial {
+    position: relative;
+    width: min(15rem, 70vw);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #eef2fd 70%);
+    box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.35), inset 0 0 0 1px #dce4fb;
+  }
+
+  .thermo-dial svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(135deg);
+  }
+
+  .thermo-track,
+  .thermo-fill {
+    fill: none;
+    stroke-width: 12;
+    stroke-linecap: round;
+  }
+
+  .thermo-track {
+    stroke: #dce4fb;
+    stroke-dasharray: 75 100;
+  }
+
+  .thermo-fill {
+    stroke: var(--cold);
+    stroke-dasharray: 25 100;
+    animation: thermo-ring var(--cycle) ease-in-out infinite;
+  }
+
+  .thermo-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: thermo-count var(--cycle) ease-in-out infinite;
+  }
+
+  .thermo-temp {
+    counter-reset: temp var(--temp);
+    font-size: 3.4rem;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: #0c1430;
+  }
+
+  .thermo-temp::before {
+    content: counter(temp) '°';
+  }
+
+  .thermo-heat {
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-bottom: 0.35rem;
+    color: var(--warm);
+    opacity: 0;
+    animation: thermo-heat var(--cycle) ease-in-out infinite;
+  }
+
+  .thermo-states {
+    position: relative;
+    display: grid;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2d45a0;
+  }
+
+  .thermo-states span {
+    grid-area: 1 / 1;
+    text-align: center;
+    opacity: 0;
+    animation: thermo-state-1 var(--cycle) infinite;
+  }
+
+  .thermo-states span:nth-child(2) { animation-name: thermo-state-2; }
+  .thermo-states span:nth-child(3) { animation-name: thermo-state-3; }
+  .thermo-states span:nth-child(4) { animation-name: thermo-state-4; }
+
+  .thermo-timeline {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .thermo-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .thermo-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .thermo-bar {
+    position: relative;
+    height: 0.85rem;
+    border-radius: 999px;
+    background: #dce4fb;
+    overflow: hidden;
+  }
+
+  .thermo-stay,
+  .thermo-comfort {
+    position: absolute;
+    inset-block: 0;
+    border-radius: 999px;
+  }
+
+  .thermo-stay {
+    left: 35%;
+    width: 40%;
+    background: #2d45a0;
+  }
+
+  .thermo-comfort {
+    left: 10%;
+    width: 65%;
+    background: linear-gradient(90deg, #f6c654, var(--warm) 40%);
+  }
+
+  .thermo-marks {
+    position: relative;
+    height: 1rem;
+    font-size: 0.7rem;
+    color: #64748b;
+  }
+
+  .thermo-marks span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .thermo-playhead {
+    position: absolute;
+    top: -0.35rem;
+    bottom: 1.1rem;
+    left: calc(5.25rem);
+    width: 2px;
+    border-radius: 2px;
+    background: #0c1430;
+    animation: thermo-play var(--cycle) linear infinite;
+  }
+
+  @keyframes thermo-ring {
+    0%, 10% { stroke-dasharray: 25 100; stroke: var(--cold); }
+    32%, 75% { stroke-dasharray: 60 100; stroke: var(--warm); }
+    90%, 100% { stroke-dasharray: 25 100; stroke: var(--cold); }
+  }
+
+  @keyframes thermo-count {
+    0%, 10% { --temp: 17; }
+    32%, 75% { --temp: 21; }
+    90%, 100% { --temp: 17; }
+  }
+
+  @keyframes thermo-heat {
+    0%, 9% { opacity: 0; transform: translateY(3px); }
+    15%, 70% { opacity: 1; transform: translateY(0); }
+    78%, 100% { opacity: 0; }
+  }
+
+  /* ponytail: Phasen frei 0 bis 10, Vorheizen bis 35, belegt bis 75, Absenken bis 100 Prozent. Zeitleiste oben nutzt dieselben Werte. */
+  @keyframes thermo-state-1 { 0%, 9% { opacity: 1; } 10%, 100% { opacity: 0; } }
+  @keyframes thermo-state-2 { 0%, 9% { opacity: 0; } 10%, 34% { opacity: 1; } 35%, 100% { opacity: 0; } }
+  @keyframes thermo-state-3 { 0%, 34% { opacity: 0; } 35%, 74% { opacity: 1; } 75%, 100% { opacity: 0; } }
+  @keyframes thermo-state-4 { 0%, 74% { opacity: 0; } 75%, 100% { opacity: 1; } }
+
+  @keyframes thermo-play {
+    from { left: 5.25rem; }
+    to { left: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thermo * { animation: none !important; }
+    .thermo-face { --temp: 21; }
+    .thermo-fill { stroke: var(--warm); stroke-dasharray: 60 100; }
+    .thermo-states span:nth-child(3),
+    .thermo-heat { opacity: 1; }
+    .thermo-playhead { display: none; }
+  }
+</style>

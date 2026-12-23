@@ -34,6 +34,14 @@ const groups = [
     ],
   },
   {
+    id: 'smart-home',
+    title: 'Smart Home und API',
+    items: [
+      { name: 'Zimmero Connect API', status: 'REST API', description: 'Liefert Belegung, Anreisen, Abreisen und Reinigungsstatus je Zimmer als JSON. Nur lesend und ohne Gästedaten.', href: '/heizungssteuerung-hotel/', label: 'Connect API im Detail' },
+      { name: 'Home Assistant', status: 'Offizielle Integration', description: 'Heizt Zimmer vor der Anreise vor und senkt leere Zimmer ab. Mit fertigen Vorlagen für Thermostate.', href: '/heizungssteuerung-hotel/', label: 'Heizungssteuerung ansehen' },
+    ],
+  },
+  {
     id: 'datenmigration',
     title: 'Datenmigration',
     items: [
@@ -47,7 +55,7 @@ const groups = [
 
 <Layout
   title="Schnittstellen für Hotelsoftware | Channel Manager, DATEV und IDEV | Zimmero"
-  description="Zimmero verbindet Buchungsportale, TOMAS, OBS und WinTOP. Mit DATEV- und IDEV-Export, Cloud-TSE sowie Datenübernahme aus HS3, Provendis und Velox."
+  description="Zimmero verbindet Buchungsportale, TOMAS, OBS und WinTOP. Mit DATEV- und IDEV-Export, Cloud-TSE, REST API für Home Assistant sowie Datenübernahme aus HS3, Provendis und Velox."
 >
   <div class="border-b border-secondary-200/80 bg-[#f7f9fe] pb-10 pt-5 md:pb-12">
     <div class="product-container">
