@@ -79,11 +79,11 @@ const faqSchema = {
           <ul class="product-list mt-5 !text-base">
             <li>Vorheizen vor der Anreise</li>
             <li>Weniger Heizkosten für leere Zimmer</li>
-            <li>Eigene Home-Assistant-Integration, kostenlos auf GitHub</li>
+            <li>Kostenlose Integration im Home Assistant Marketplace</li>
           </ul>
           <div class="mt-7 flex flex-wrap gap-3">
             <a href="/kontakt/" class="btn-primary" data-module="Heizungssteuerung mit Home Assistant">Beratung anfragen</a>
-            <a href={repo} class="btn-secondary" target="_blank" rel="noopener">Integration auf GitHub</a>
+            <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=BavarianBits&amp;repository=zimmero-home-assistant&amp;category=integration" class="btn-secondary" target="_blank" rel="noopener noreferrer">In Home Assistant öffnen</a>
           </div>
         </div>
 
@@ -185,11 +185,12 @@ const faqSchema = {
       <div>
         <p class="product-kicker mb-3">Home-Assistant-Integration</p>
         <h2 id="ha-heading" class="product-heading">Jedes Zimmer als Gerät in Home Assistant</h2>
-        <p class="mt-4 text-secondary-600">Installation über HACS. Fertige Blueprints steuern alle Zimmer mit einer einzigen Automatisierung. Open Source unter MIT-Lizenz.</p>
+        <p class="mt-4 text-secondary-600">Suchen Sie ab Home Assistant 2026.11 unter <strong>Einstellungen &gt; Marketplace</strong> nach <strong>Zimmero</strong>. In älteren Versionen finden Sie Zimmero in HACS. Mit der Heizvorlage steuern Sie alle Zimmer über eine einzige Automatisierung.</p>
         <ul class="product-list mt-5">
           {sensors.map(sensor => <li>{sensor}</li>)}
         </ul>
-        <a href={repo} class="product-link mt-5" target="_blank" rel="noopener">Installationsanleitung <span aria-hidden="true">→</span></a>
+        <a href={`${repo}/blob/main/docs/installation-de.md`} class="product-link mt-5" target="_blank" rel="noopener">Installationsanleitung <span aria-hidden="true">→</span></a>
+        <p class="mt-2 text-sm text-secondary-600">Open Source unter MIT-Lizenz. <a href={repo} class="text-link" target="_blank" rel="noopener">Quellcode auf GitHub</a></p>
       </div>
       <div class="product-frame">
         <img src="/assets/connect-api/home-assistant-integration.webp" width="888" height="303" alt="Zimmero-Integration in Home Assistant mit 17 Geräten und 150 Entitäten" loading="lazy" decoding="async" />
